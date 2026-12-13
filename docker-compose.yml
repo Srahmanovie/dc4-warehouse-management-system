@@ -3,27 +3,27 @@ version: '3.8'
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: bolod-postgres
+    container_name: dc4-postgres
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-bolod}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bolod123}
-      POSTGRES_DB: ${POSTGRES_DB:-bolod_wms}
+      POSTGRES_USER: ${POSTGRES_USER:-dc4}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dc4123}
+      POSTGRES_DB: ${POSTGRES_DB:-dc4_wms}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-scripts:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bolod} -d ${POSTGRES_DB:-bolod_wms}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dc4} -d ${POSTGRES_DB:-dc4_wms}"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   api:
     build: .
-    container_name: bolod-api
+    container_name: dc4-api
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-bolod}:${POSTGRES_PASSWORD:-bolod123}@postgres:5432/${POSTGRES_DB:-bolod_wms}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-dc4}:${POSTGRES_PASSWORD:-dc4123}@postgres:5432/${POSTGRES_DB:-dc4_wms}
       SECRET_KEY: ${SECRET_KEY:-your-secret-key-change-in-production}
       DEBUG: ${DEBUG:-true}
     ports:
@@ -40,7 +40,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.frontend
-    container_name: bolod-frontend
+    container_name: dc4-frontend
     environment:
       API_URL: http://api:8000
     ports:

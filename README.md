@@ -29,7 +29,7 @@ A comprehensive product database management system for 6 ecommerce/retail busine
 ### 1. Clone and Configure
 
 ```bash
-cd bolod-wms
+cd dc4-warehouse-management-system
 cp .env.example .env
 # Edit .env with your settings
 ```
@@ -61,7 +61,7 @@ docker-compose exec api python scripts/seed_data.py
 ## Project Structure
 
 ```
-bolod-wms/
+dc4-warehouse-management-system/
 ├── app/                    # FastAPI backend
 │   ├── api/v1/            # API endpoints
 │   ├── models/            # SQLAlchemy models
@@ -141,7 +141,7 @@ bolod-wms/
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql+asyncpg://bolod:bolod123@localhost:5432/bolod_wms` |
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql+asyncpg://dc4:dc4123@localhost:5432/dc4_wms` |
 | `SECRET_KEY` | JWT secret key | Required for production |
 | `DEBUG` | Enable debug mode | `true` |
 | `UPLOAD_DIR` | Image upload directory | `./uploads/images` |

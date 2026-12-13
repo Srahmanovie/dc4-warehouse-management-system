@@ -1,5 +1,5 @@
 [project]
-name = "bolod-wms"
+name = "dc4-warehouse-management-system"
 version = "0.1.0"
 description = "Warehouse/Product Database Management System for 6 ecommerce businesses"
 readme = "README.md"

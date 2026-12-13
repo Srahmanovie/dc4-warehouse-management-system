@@ -97,7 +97,7 @@ def login_page():
     with col2:
         with st.form("login_form"):
             st.subheader("Sign In")
-            email = st.text_input("Email", placeholder="admin@bolod.com")
+            email = st.text_input("Email", placeholder="admin@dc4.com")
             password = st.text_input("Password", type="password", placeholder="Enter password")
             submit = st.form_submit_button("Sign In", use_container_width=True, type="primary")
 

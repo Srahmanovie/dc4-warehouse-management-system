@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = Field(
-        default="postgresql+asyncpg://bolod:bolod123@localhost:5432/bolod_wms",
+        default="postgresql+asyncpg://dc4:dc4123@localhost:5432/dc4_wms",
         validation_alias="DATABASE_URL",
     )
 
