@@ -1,4 +1,4 @@
-# BOLOD WMS - Warehouse & Product Database Management System
+# DC4 WMS - Warehouse & Product Database Management System
 
 A comprehensive product database management system for 6 ecommerce/retail businesses with visual similarity search, inventory management, and CSV/Excel import/export capabilities.
 
