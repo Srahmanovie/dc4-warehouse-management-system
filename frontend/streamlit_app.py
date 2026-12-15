@@ -1,10 +1,12 @@
 import streamlit as st
 import requests
 from typing import Optional
+import os
+import base64
 
 # Page config
 st.set_page_config(
-    page_title="BOLOD WMS",
+    page_title="DC4 WMS",
     page_icon="📦",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -45,7 +47,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # API Configuration
-API_URL = "http://localhost:8000"
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 # Session state initialization
 if "token" not in st.session_state:
@@ -90,7 +92,7 @@ def api_request(method: str, endpoint: str, data: dict = None, files: dict = Non
 
 def login_page():
     """Login page."""
-    st.markdown('<div class="main-header">📦 BOLOD WMS</div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header">📦 DC4 WMS</div>', unsafe_allow_html=True)
     st.markdown('<div class="sub-header">Warehouse & Product Database Management System</div>', unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns([1, 2, 1])
@@ -138,7 +140,7 @@ def login_page():
 def sidebar():
     """Sidebar navigation."""
     with st.sidebar:
-        st.markdown("### 📦 BOLOD WMS")
+        st.markdown("### 📦 DC4 WMS")
 
         if st.session_state.business:
             st.markdown(f"**Business:** {st.session_state.business['name']}")
@@ -967,7 +969,6 @@ def warehouses_page():
                     if st.button("✏️", key=f"edit_wh_{wh['id']}"):
                         st.session_state.edit_warehouse = wh
                         st.rerun()
-                with col4:
                     if st.button("🗑️", key=f"del_wh_{wh['id']}"):
                         if api_request("DELETE", f"/warehouses/{wh['id']}", params={"business_id": business_id}):
                             st.success("Deleted!")
@@ -1121,7 +1122,7 @@ def settings_page():
 
     st.subheader("About")
     st.markdown("""
-    **BOLOD WMS** - Warehouse & Product Database Management System
+    **DC4 WMS** - Warehouse & Product Database Management System
 
     Features:
     - Multi-business support (6 businesses)
